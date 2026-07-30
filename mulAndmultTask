@@ -1,0 +1,27 @@
+.data
+    msg1: .asciiz "Enter First Number: "
+    msg2: .asciiz "Enter Second Number: "
+    msg3: .asciiz "Multplication of Number: "
+.text
+    li $v0, 4
+    la $a0, msg1
+    syscall
+    li $v0, 5
+    syscall
+    move $t2, $v0
+    li $v0, 4
+    la $a0, msg2
+    syscall
+    li $v0, 5
+    syscall
+    move $t3, $v0
+    mult $t2 , $t3
+    mflo $t4
+    li $v0 , 4
+    la $a0 , msg3
+    syscall
+    li $v0 , 1
+    move $a0 , $t4
+    syscall
+    li $v0, 10
+    syscall

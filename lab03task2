@@ -1,0 +1,38 @@
+.data
+msg1:   .asciiz "Enter first number: "
+msg2:   .asciiz "Enter second number: "
+msg3:   .asciiz "Enter third number: "
+result: .asciiz "Result = "
+.text
+.globl main
+main:
+li $v0, 4
+la $a0, msg1
+syscall
+li $v0, 5
+syscall
+move $t0, $v0
+li $v0, 4
+la $a0, msg2
+syscall
+li $v0, 5
+syscall
+move $t1, $v0
+li $v0, 4
+la $a0, msg3
+syscall
+li $v0, 5
+syscall
+move $t2, $v0
+mult $t0, $t1
+mflo $t3          
+mult $t3, $t2
+mflo $t4          
+li $v0, 4
+la $a0, result
+syscall
+li $v0, 1
+move $a0, $t4
+syscall
+li $v0, 10
+syscall
